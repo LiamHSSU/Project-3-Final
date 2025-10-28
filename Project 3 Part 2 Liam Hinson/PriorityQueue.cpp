@@ -4,8 +4,19 @@
 
 
 PriorityQueue::PriorityQueue(std::vector<TreeNode*> nodes) {
-    items_ = std::move(nodes);
-    std::sort(items_.begin(), items_.end(), higherPriority);
+    for (TreeNode* node : nodes) {
+        bool inserted = false;
+        for (auto it = items_.begin(); it != items_.end(); ++it) {
+            if (higherPriority(node, *it)) {
+                items_.insert(it, node);
+                inserted = true;
+                break;
+            }
+        }
+        if (!inserted) {
+            items_.push_back(node);
+        }
+    }
 }
 
 
