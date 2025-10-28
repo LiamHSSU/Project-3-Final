@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <cassert>
 
-
+//old function i used had sort since i couldn't figure this out in an older version of the code.
 PriorityQueue::PriorityQueue(std::vector<TreeNode*> nodes) {
     for (TreeNode* node : nodes) {
         bool inserted = false;
